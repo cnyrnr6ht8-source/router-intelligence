@@ -1,5 +1,7 @@
 name: Daily router market collection
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: "0 4 * * *"
   workflow_dispatch:
