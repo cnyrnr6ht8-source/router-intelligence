@@ -1,7 +1,7 @@
 {
-  "generated_at": null,
+  "generated_at": "2026-12-26T06:52:49Z",
   "timezone": "UTC",
-  "source_policy": "Initial seed only; no live prices claimed. Public pages only; robots.txt fail-closed; no access-control bypass; no paid price API.",
+  "source_policy": "Public pages only; robots.txt fail-closed; no access-control bypass; no paid price API.",
   "products": [
     {
       "product_id": "TP-Link|Archer BE225|UK",
@@ -11,27 +11,30 @@
       "region": "UK",
       "wifi_class": "BE3600 / Wi-Fi 7",
       "bands": "Dual-band 2.4 + 5 GHz",
-      "notes": "官方页面未显示可核验价格。",
+      "notes": "新款 BE3600 Wi-Fi 7 路由器；官方页面未显示可核验价格。",
       "listings": [
         {
           "channel": "brand_official",
           "currency": "GBP",
           "url": "https://www.tp-link.com/uk/home-networking/wifi-router/archer-be225/",
           "enabled": true,
-          "status": "not_checked",
-          "note": "待首次 Actions 执行验证。",
-          "latest_price": null
+          "status": "price_not_found",
+          "note": "No reliable structured price field found",
+          "latest_price": null,
+          "checked_at": "2026-12-26T06:52:49Z"
         },
         {
           "channel": "amazon",
           "currency": "GBP",
           "url": "",
           "enabled": false,
-          "status": "not_configured",
-          "note": "待人工确认 Amazon UK 精确商品页/ASIN。",
-          "latest_price": null
+          "status": "disabled",
+          "note": "待人工确认 Amazon UK 精确商品页/ASIN；不使用搜索结果页代替商品页。",
+          "latest_price": null,
+          "checked_at": "2026-12-26T06:52:49Z"
         }
-      ]
+      ],
+      "latest_price_count": 0
     },
     {
       "product_id": "ASUS|RT-BE92U|UK",
@@ -41,27 +44,30 @@
       "region": "UK",
       "wifi_class": "BE9700 / Wi-Fi 7",
       "bands": "Tri-band 2.4 + 5 + 6 GHz",
-      "notes": "价格需以访问时页面为准。",
+      "notes": "BE9700 三频 Wi-Fi 7；ASUS UK eShop 搜索结果价 £229.99，价格需以访问时页面为准。",
       "listings": [
         {
           "channel": "brand_official",
           "currency": "GBP",
           "url": "https://www.asus.com/uk/networking-iot-servers/wifi-routers/asus-wifi-routers/asus-rt-be92u/",
           "enabled": true,
-          "status": "not_checked",
-          "note": "待首次 Actions 执行验证。",
-          "latest_price": null
+          "status": "ok",
+          "note": "robots.txt checked",
+          "latest_price": 229.99,
+          "checked_at": "2026-12-26T06:52:49Z"
         },
         {
           "channel": "amazon",
           "currency": "GBP",
           "url": "",
           "enabled": false,
-          "status": "not_configured",
+          "status": "disabled",
           "note": "待人工确认 Amazon UK 精确商品页/ASIN。",
-          "latest_price": null
+          "latest_price": null,
+          "checked_at": "2026-12-26T06:52:49Z"
         }
-      ]
+      ],
+      "latest_price_count": 1
     },
     {
       "product_id": "NETGEAR|RS300|UK",
@@ -71,27 +77,30 @@
       "region": "UK",
       "wifi_class": "9.3 Gbps / Wi-Fi 7",
       "bands": "Tri-band",
-      "notes": "价格需以访问时页面为准。",
+      "notes": "官方商城页面展示 £249.99 当前价及 £299.99 原价；需采集时再次核验。",
       "listings": [
         {
           "channel": "brand_official",
           "currency": "GBP",
           "url": "https://www.netgear.com/uk/home/wifi/routers/rs300/",
           "enabled": true,
-          "status": "not_checked",
-          "note": "待首次 Actions 执行验证。",
-          "latest_price": null
+          "status": "ok",
+          "note": "robots.txt checked",
+          "latest_price": 249.99,
+          "checked_at": "2026-12-26T06:52:49Z"
         },
         {
           "channel": "amazon",
           "currency": "GBP",
           "url": "",
           "enabled": false,
-          "status": "not_configured",
+          "status": "disabled",
           "note": "待人工确认 Amazon UK 精确商品页/ASIN。",
-          "latest_price": null
+          "latest_price": null,
+          "checked_at": "2026-12-26T06:52:49Z"
         }
-      ]
+      ],
+      "latest_price_count": 1
     },
     {
       "product_id": "GL.iNet|GL-BE9300|UK",
@@ -101,7 +110,7 @@
       "region": "UK",
       "wifi_class": "BE9300 / Wi-Fi 7",
       "bands": "Tri-band 2.4 + 5 + 6 GHz",
-      "notes": "robots.txt 本轮无法核验，自动采集暂不启用。",
+      "notes": "官方商城页面展示 £178.99；该站 robots.txt 本轮无法核验，暂不启用自动采集。",
       "listings": [
         {
           "channel": "brand_official",
@@ -109,20 +118,136 @@
           "url": "https://www.gl-inet.com/en-gb/products/gl-be9300/",
           "enabled": false,
           "status": "disabled",
-          "note": "robots.txt 未能核验，自动采集保持关闭。",
-          "latest_price": null
+          "note": "已核验官方页面价格 £178.99；robots.txt 未能核验，故自动采集保持关闭。",
+          "latest_price": null,
+          "checked_at": "2026-12-26T06:52:49Z"
         },
         {
           "channel": "amazon",
           "currency": "GBP",
           "url": "",
           "enabled": false,
-          "status": "not_configured",
+          "status": "disabled",
           "note": "待人工确认 Amazon UK 精确商品页/ASIN。",
-          "latest_price": null
+          "latest_price": null,
+          "checked_at": "2026-12-26T06:52:49Z"
         }
-      ]
+      ],
+      "latest_price_count": 0
     }
   ],
-  "latest_observations": []
+  "latest_observations": [
+    {
+      "product_id": "TP-Link|Archer BE225|UK",
+      "brand": "TP-Link",
+      "model": "Archer BE225",
+      "sku": "Archer BE225",
+      "region": "UK",
+      "channel": "brand_official",
+      "currency": "GBP",
+      "price": null,
+      "status": "price_not_found",
+      "note": "No reliable structured price field found",
+      "source_url": "https://www.tp-link.com/uk/home-networking/wifi-router/archer-be225/",
+      "checked_at": "2026-12-26T06:52:49Z"
+    },
+    {
+      "product_id": "TP-Link|Archer BE225|UK",
+      "brand": "TP-Link",
+      "model": "Archer BE225",
+      "sku": "Archer BE225",
+      "region": "UK",
+      "channel": "amazon",
+      "currency": "GBP",
+      "price": null,
+      "status": "disabled",
+      "note": "待人工确认 Amazon UK 精确商品页/ASIN；不使用搜索结果页代替商品页。",
+      "source_url": "",
+      "checked_at": "2026-12-26T06:52:49Z"
+    },
+    {
+      "product_id": "ASUS|RT-BE92U|UK",
+      "brand": "ASUS",
+      "model": "RT-BE92U",
+      "sku": "RT-BE92U",
+      "region": "UK",
+      "channel": "brand_official",
+      "currency": "GBP",
+      "price": 229.99,
+      "status": "ok",
+      "note": "robots.txt checked",
+      "source_url": "https://www.asus.com/uk/networking-iot-servers/wifi-routers/asus-wifi-routers/asus-rt-be92u/",
+      "checked_at": "2026-12-26T06:52:49Z"
+    },
+    {
+      "product_id": "ASUS|RT-BE92U|UK",
+      "brand": "ASUS",
+      "model": "RT-BE92U",
+      "sku": "RT-BE92U",
+      "region": "UK",
+      "channel": "amazon",
+      "currency": "GBP",
+      "price": null,
+      "status": "disabled",
+      "note": "待人工确认 Amazon UK 精确商品页/ASIN。",
+      "source_url": "",
+      "checked_at": "2026-12-26T06:52:49Z"
+    },
+    {
+      "product_id": "NETGEAR|RS300|UK",
+      "brand": "NETGEAR",
+      "model": "Nighthawk RS300",
+      "sku": "RS300",
+      "region": "UK",
+      "channel": "brand_official",
+      "currency": "GBP",
+      "price": 249.99,
+      "status": "ok",
+      "note": "robots.txt checked",
+      "source_url": "https://www.netgear.com/uk/home/wifi/routers/rs300/",
+      "checked_at": "2026-12-26T06:52:49Z"
+    },
+    {
+      "product_id": "NETGEAR|RS300|UK",
+      "brand": "NETGEAR",
+      "model": "Nighthawk RS300",
+      "sku": "RS300",
+      "region": "UK",
+      "channel": "amazon",
+      "currency": "GBP",
+      "price": null,
+      "status": "disabled",
+      "note": "待人工确认 Amazon UK 精确商品页/ASIN。",
+      "source_url": "",
+      "checked_at": "2026-12-26T06:52:49Z"
+    },
+    {
+      "product_id": "GL.iNet|GL-BE9300|UK",
+      "brand": "GL.iNet",
+      "model": "Flint 3 (GL-BE9300)",
+      "sku": "GL-BE9300",
+      "region": "UK",
+      "channel": "brand_official",
+      "currency": "GBP",
+      "price": null,
+      "status": "disabled",
+      "note": "已核验官方页面价格 £178.99；robots.txt 未能核验，故自动采集保持关闭。",
+      "source_url": "https://www.gl-inet.com/en-gb/products/gl-be9300/",
+      "checked_at": "2026-12-26T06:52:49Z"
+    },
+    {
+      "product_id": "GL.iNet|GL-BE9300|UK",
+      "brand": "GL.iNet",
+      "model": "Flint 3 (GL-BE9300)",
+      "sku": "GL-BE9300",
+      "region": "UK",
+      "channel": "amazon",
+      "currency": "GBP",
+      "price": null,
+      "status": "disabled",
+      "note": "待人工确认 Amazon UK 精确商品页/ASIN。",
+      "source_url": "",
+      "checked_at": "2026-12-26T06:52:49Z"
+    }
+  ]
 }
