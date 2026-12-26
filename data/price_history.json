@@ -82,5 +82,33 @@
     "note": "robots.txt checked",
     "source_url": "https://www.netgear.com/uk/home/wifi/routers/rs300/",
     "checked_at": "2026-12-26T07:08:30Z"
+  },
+  {
+    "product_id": "ASUS|RT-BE92U|UK",
+    "brand": "ASUS",
+    "model": "RT-BE92U",
+    "sku": "RT-BE92U",
+    "region": "UK",
+    "channel": "brand_official",
+    "currency": "GBP",
+    "price": 229.99,
+    "status": "ok",
+    "note": "robots.txt checked",
+    "source_url": "https://www.asus.com/uk/networking-iot-servers/wifi-routers/asus-wifi-routers/asus-rt-be92u/",
+    "checked_at": "2026-12-26T07:19:38Z"
+  },
+  {
+    "product_id": "NETGEAR|RS300|UK",
+    "brand": "NETGEAR",
+    "model": "Nighthawk RS300",
+    "sku": "RS300",
+    "region": "UK",
+    "channel": "brand_official",
+    "currency": "GBP",
+    "price": 249.99,
+    "status": "ok",
+    "note": "robots.txt checked",
+    "source_url": "https://www.netgear.com/uk/home/wifi/routers/rs300/",
+    "checked_at": "2026-12-26T07:19:38Z"
   }
 ]
