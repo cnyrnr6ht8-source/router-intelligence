@@ -1,49 +1,37 @@
-# Router Intelligence — 免费数据源 MVP
+# Router Intelligence｜GitHub 原生部署版
 
-全球消费级路由器新品、SKU 与价格追踪的轻量化起步项目。
+全球消费级路由器新品、SKU 与公开价格监控。第一版使用 **GitHub Pages + GitHub Actions + JSON**，不需要常驻服务器、FastAPI 服务或付费价格 API。
 
-## 当前能力
-- FastAPI + SQLite：产品目录、价格快照、历史查询 API。
-- 简单网页仪表盘：新品/SKU 列表、价格趋势图、来源与采集时间。
-- 每日定时任务：读取 `config/products.json` 中配置的公开商品页。
-- 仅尝试读取无需登录且允许自动访问的公开页面；遵守 robots.txt、网站条款和访问限制。
-- 解析失败、被拒绝或页面缺少价格时记录失败状态，不绕过验证码、不伪造数据。
+## 架构
+- site/：静态仪表盘，由 GitHub Pages 托管。
+- scripts/collect.py：每日运行的 Python 采集脚本。
+- .github/workflows/daily-collect.yml：每天 04:00 UTC 执行，也支持手动运行。
+- config/products.json：产品、地区 SKU 和数据源配置。
+- data/market_data.json：最新采集结果，供网页读取。
+- data/price_history.json：成功核验的历史价格观察。
+
+## 部署与运行
+1. 在 GitHub 仓库打开 Settings → Pages。
+2. 在 Build and deployment → Source 中选择 GitHub Actions。
+3. 确认 Settings → Actions → General → Workflow permissions 允许 workflow 写入仓库内容（contents: write）。
+4. 打开 Actions → Daily router market collection → Run workflow，手动运行首次采集。
+5. 工作流成功后，Pages 会自动部署；公开网址通常为 https://<owner>.github.io/<repository>/。
+
+## 数据源与合规
+- 仅采集配置为启用的 HTTPS 公开产品页。
+- 运行时检查 robots.txt；无法读取时 fail closed。
+- 不绕过登录、验证码、403/429、速率限制或其他访问控制。
+- robots.txt 不是服务条款授权；启用来源前仍需确认网站条款。
+- 不使用 Keepa 或其他付费价格 API。
+- Amazon 精确商品 URL/ASIN 未核验前保持关闭；GL.iNet 因 robots.txt 无法核验而保持关闭。
+- 页面未提供可靠结构化价格字段时，不猜测价格。
+- 初始数据不包含虚构价格；首次采集成功后才会生成历史价格点。
+
+## 首批英国测试 SKU
+TP-Link Archer BE225、ASUS RT-BE92U、NETGEAR Nighthawk RS300、GL.iNet Flint 3（GL-BE9300）。请在 config/products.json 中维护区域 SKU 与 listing。
+
+## 时间
+每日计划时间为 04:00 UTC。夏令时期间相当于英国当地 05:00，冬令时期间相当于英国当地 04:00。GitHub scheduled workflow 可能延迟启动，不保证精确分钟执行。
 
 ## 重要限制
-- 当前没有任何已验证的 Amazon 或品牌商城实时数据接入。必须先由运营者确认商品 URL、站点条款及自动访问许可。
-- Amazon 各站点可能阻止自动化访问；不保证可用。请优先使用网站明确允许的公开页面或官方接口。
-- 销量字段暂不采集。评论数、排名不等同销量。
-- 本项目不包含 Keepa 或其他付费价格 API。
-- 不要将本地示例数据称为真实市场数据。
-
-## 启动
-```bash
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload
-```
-打开 http://127.0.0.1:8000
-
-## 首批监控对象\n首批 UK 测试 SKU：TP-Link Archer BE225、ASUS RT-BE92U、NETGEAR Nighthawk RS300、GL.iNet Flint 3。来源与 robots 核验记录见 `docs/initial-watchlist-and-source-check.md`。Amazon 精确 ASIN/商品页尚未确认，故 Amazon listings 保持未启用。\n\n## 配置商品
-编辑 `config/products.json`，每个条目包含：
-- `brand`, `model`, `sku`, `region`, `currency`, `url`, `source_type`
-- `source_type` 为 `amazon` 或 `brand_official`
-- `price_selector` 可选：经人工核验的 CSS 选择器。若不配置，程序只尝试常见的 `meta` price 标签。
-- `enabled`: true/false
-
-请只添加允许自动访问的页面。Amazon 页面若拒绝访问，保持失败状态，不尝试规避。
-
-## 多渠道模型\n一个产品/SKU 可关联多个独立 listing（Amazon、品牌官方商城），每个 listing 有独立币种、URL、启用状态和价格快照。手动录入接口：`POST /api/listings/{listing_id}/manual-price`。\n\n## API
-- `GET /api/products`
-- `POST /api/products`
-- `GET /api/prices?product_id=1&limit=100`
-- `POST /api/collect` 手动触发一次采集
-- `GET /api/health`
-
-## 下一步
-1. 逐个确认目标市场与商品 URL。
-2. 为各品牌官方商城验证稳定的公开价格字段。
-3. 检查每个 Amazon 站点的使用条款与可访问性。
-4. 再决定是否启用对应站点采集；不允许的来源改为人工录入或官方授权数据源。
+GitHub Pages 只托管静态网页，不能运行 FastAPI；GitHub Actions 是定时任务执行环境，不是持续在线服务器。若未来需要用户登录、实时查询或安全保存第三方 API 密钥，再考虑独立后端服务。

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Router Intelligence｜全球消费级路由器市场监控</title>
+<style>
+:root{--bg:#0a1220;--panel:#111e30;--panel2:#17263a;--text:#eaf1fb;--muted:#91a3bc;--line:#263850;--mint:#79d7c7;--amber:#e7c47b;--red:#e58e8e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.shell{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}.side{position:sticky;top:0;height:100vh;background:#0d192a;border-right:1px solid var(--line);padding:26px 18px}
+.logo{font-size:19px;font-weight:800}.sub{color:var(--muted);font-size:12px}.nav{display:block;margin:7px 0;padding:10px 12px;color:#c6d4e7;text-decoration:none;border-radius:9px}.nav.active,.nav:hover{background:#1b3449;color:var(--mint)}
+.sidefoot{position:absolute;bottom:24px;left:18px;right:18px;color:var(--muted);font-size:11px}
+main{padding:30px;max-width:1550px;width:100%;margin:auto}.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}h1{font-size:25px;margin:0 0 5px}.muted{color:var(--muted)}.tag{display:inline-block;border:1px solid #386c65;color:var(--mint);border-radius:30px;padding:5px 10px;font-size:11px}
+.notice{padding:12px 14px;border:1px solid #66532e;background:#2a2418;color:#e8d8b1;border-radius:11px;margin:14px 0 18px;font-size:12px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px}.metric{font-size:26px;font-weight:750;margin-top:6px}.label{font-size:12px;color:var(--muted)}
+.section{margin-top:16px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px}.sectionhead h2{font-size:16px;margin:0}
+table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:12px;vertical-align:top}th{color:var(--muted);font-weight:550;white-space:nowrap}
+a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}.status{display:inline-block;padding:3px 7px;border-radius:20px;background:#283344;color:#d1dbea;font-size:11px}.status.ok{background:#173d38;color:#9ce8d8}.status.warn{background:#44371f;color:#f1d18a}.status.bad{background:#482b30;color:#f2aaaa}
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}.chart{width:100%;height:230px;display:block}.empty{color:var(--muted);text-align:center;padding:24px}
+button{background:#245e57;color:#edfffb;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}.small{font-size:11px;color:var(--muted)}.product{cursor:pointer}.product:hover{background:var(--panel2)}
+@media(max-width:950px){.shell{grid-template-columns:1fr}.side{height:auto;position:static}.sidefoot{position:static;margin-top:22px}.nav{display:inline-block}.metrics{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}main{padding:17px}}
+@media(max-width:560px){.metrics{grid-template-columns:1fr 1fr}.head{display:block}.head .tag{margin-top:10px}table{display:block;overflow-x:auto}}
+</style></head><body><div class="shell">
+<aside class="side"><div class="logo">Router Intelligence</div><div class="sub">全球消费级路由器市场监控</div>
+<nav style="margin-top:28px"><a class="nav active" href="#overview">市场总览</a><a class="nav" href="#products">产品与地区 SKU</a><a class="nav" href="#prices">价格追踪</a><a class="nav" href="#sources">数据源质量</a></nav>
+<div class="sidefoot">GitHub Pages · GitHub Actions<br>免费数据源优先 · 每日更新</div></aside>
+<main><header class="head"><div><h1 id="overview">全球路由器市场监控</h1><div class="muted">新品 SKU · 官方商城价格 · Amazon 区域报价 · 历史价格变化</div></div><div><span class="tag">免费数据源优先</span> <button onclick="loadData()">刷新数据</button></div></header>
+<div class="notice">数据原则：只展示实际核验的价格快照。首次部署前暂无实时采集记录；未找到价格、robots.txt 无法核验或站点拒绝访问时会明确标注，不会用搜索摘要或旧价格冒充实时价格。Amazon 商品页尚待人工确认，GL.iNet 自动采集暂未启用。</div>
+<section class="metrics"><div class="card"><div class="label">监控 SKU</div><div class="metric" id="skuCount">—</div><div class="small">按地区型号独立统计</div></div><div class="card"><div class="label">有效价格快照</div><div class="metric" id="snapshotCount">—</div><div class="small">仅计入成功核验的价格</div></div><div class="card"><div class="label">已启用来源</div><div class="metric" id="enabledCount">—</div><div class="small">官方商城 / Amazon</div></div><div class="card"><div class="label">最近数据更新时间</div><div class="metric" style="font-size:16px" id="updatedAt">尚未执行</div><div class="small">UTC</div></div></section>
+<section class="cols section"><div class="card"><div class="sectionhead"><h2>价格历史趋势</h2><span class="small">选择 SKU 查看</span></div><select id="productSelect" onchange="drawHistory()" style="margin-top:12px;background:#0d192a;color:var(--text);border:1px solid var(--line);padding:8px;border-radius:8px;max-width:100%"></select><svg id="trend" class="chart" viewBox="0 0 720 230" role="img" aria-label="价格历史趋势图"></svg><div class="small" id="trendNote">暂无历史价格快照。至少积累两次观察后才能判断价格变化。</div></div>
+<div class="card"><h2 style="font-size:16px;margin:0 0 12px">监控口径</h2><p class="muted">地区 SKU 独立建档；不同硬件版本、插头、套装不随意合并。</p><p class="muted">标价、日常价、优惠券价、会员价、套装价、翻新/二手价分开记录。</p><p class="muted">缺货状态单独显示，不视为涨价。评论数、榜单排名不等于实际销量。</p><p class="muted">页面可访问不等于获得服务条款授权；启用来源前仍须核验站点条款。</p></div></section>
+<section class="card section" id="products"><div class="sectionhead"><h2>首批测试产品 / 地区 SKU</h2><span class="small">英国市场 · 4 个型号</span></div><table><thead><tr><th>品牌 / 型号</th><th>地区</th><th>Wi-Fi 规格</th><th>最新已核验价</th><th>来源状态</th></tr></thead><tbody id="productRows"><tr><td colspan="5" class="empty">正在读取数据…</td></tr></tbody></table></section>
+<section class="card section" id="prices"><div class="sectionhead"><h2>最新价格观察</h2><span class="small">按渠道分别记录</span></div><table><thead><tr><th>产品</th><th>渠道</th><th>地区 / 币种</th><th>价格</th><th>检查时间</th><th>来源</th></tr></thead><tbody id="priceRows"><tr><td colspan="6" class="empty">暂无价格观察</td></tr></tbody></table></section>
+<section class="card section" id="sources"><h2 style="font-size:16px;margin:0">数据源状态与限制</h2><table><thead><tr><th>品牌 / 型号</th><th>渠道</th><th>自动采集</th><th>最近状态</th><th>备注</th></tr></thead><tbody id="sourceRows"></tbody></table></section>
+<footer class="small" style="padding:22px 4px">Router Intelligence · 数据仅供市场研究参考。价格受地区、卖家、库存、优惠条件及时间影响；点击来源核对原始页面。</footer>
+</main></div>
+<script>
+let marketData={products:[],latest_observations:[]},historyData=[];
+const $=id=>document.getElementById(id);
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function fmtPrice(price,currency){if(price===null||price===undefined)return "未核验";try{return new Intl.NumberFormat("en-GB",{style:"currency",currency:currency||"GBP"}).format(price)}catch{return String(price)+" "+(currency||"")}}
+function stateLabel(status){const labels={ok:"已核验",disabled:"未启用",not_configured:"未配置",not_checked:"待首次检查",skipped:"已跳过",blocked:"访问受限",price_not_found:"未找到价格",error:"采集失败"};return labels[status]||status||"未知"}
+function stateClass(status){return status==="ok"?"ok":(["blocked","error"].includes(status)?"bad":(["skipped","price_not_found","not_configured","disabled","not_checked"].includes(status)?"warn":""))}
+async function loadData(){try{const results=await Promise.all([fetch("./data/market_data.json?ts="+Date.now()),fetch("./data/price_history.json?ts="+Date.now())]);if(!results[0].ok)throw new Error("data unavailable");marketData=await results[0].json();historyData=results[1].ok?await results[1].json():[];render();}catch(e){$("productRows").innerHTML='<tr><td colspan="5" class="empty">暂时无法读取数据文件。请稍后刷新。</td></tr>';}}
+function render(){
+ const products=marketData.products||[],obs=marketData.latest_observations||[];
+ $("skuCount").textContent=products.length;$("snapshotCount").textContent=historyData.length;
+ $("enabledCount").textContent=products.reduce((n,p)=>n+(p.listings||[]).filter(x=>x.enabled).length,0);
+ $("updatedAt").textContent=marketData.generated_at?new Date(marketData.generated_at).toLocaleString("zh-CN",{timeZone:"UTC"}):"尚未执行";
+ $("productSelect").innerHTML=products.map((p,i)=>'<option value="'+i+'">'+esc(p.brand)+" "+esc(p.model)+" · "+esc(p.region)+"</option>").join("");
+ $("productRows").innerHTML=products.map((p,i)=>{
+  const prices=(p.listings||[]).filter(x=>x.latest_price!==null&&x.latest_price!==undefined);
+  const price=prices.length?prices.map(x=>fmtPrice(x.latest_price,x.currency)+" ("+x.channel+")").join(" / "):"未核验";
+  const statuses=(p.listings||[]).map(x=>'<span class="status '+stateClass(x.status)+'">'+esc(x.channel)+": "+esc(stateLabel(x.status))+"</span>").join(" ");
+  return '<tr class="product" onclick="$(\\'productSelect\\').value=\\''+i+'\\';drawHistory()"><td><b>'+esc(p.brand)+" "+esc(p.model)+'</b><div class="small">'+esc(p.sku)+'</div></td><td>'+esc(p.region)+'</td><td>'+esc(p.wifi_class)+'</td><td>'+price+'</td><td>'+statuses+'</td></tr>';
+ }).join("");
+ const all=obs.slice().sort((a,b)=>(b.checked_at||"").localeCompare(a.checked_at||""));
+ $("priceRows").innerHTML=all.length?all.map(x=>'<tr><td>'+esc(x.brand)+" "+esc(x.model)+'</td><td>'+esc(x.channel)+'</td><td>'+esc(x.region)+" / "+esc(x.currency)+'</td><td>'+(x.price==null?'<span class="status '+stateClass(x.status)+'">'+esc(stateLabel(x.status))+"</span>":fmtPrice(x.price,x.currency))+'</td><td>'+esc(x.checked_at||"—")+'</td><td>'+(x.source_url?'<a href="'+esc(x.source_url)+'" target="_blank" rel="noopener">打开来源 ↗</a>':"—")+"</td></tr>").join(""):'<tr><td colspan="6" class="empty">暂无采集记录；首次 GitHub Actions 运行后将显示结果。</td></tr>';
+ $("sourceRows").innerHTML=products.flatMap(p=>(p.listings||[]).map(x=>'<tr><td>'+esc(p.brand)+" "+esc(p.model)+'</td><td>'+esc(x.channel)+'</td><td><span class="status '+(x.enabled?"ok":"warn")+'">'+(x.enabled?"启用":"关闭")+'</span></td><td><span class="status '+stateClass(x.status)+'">'+esc(stateLabel(x.status))+'</span></td><td>'+esc(x.note||p.notes||"—")+' '+(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">来源 ↗</a>':"")+"</td></tr>"))).join("");
+ drawHistory();
+}
+function drawHistory(){
+ const idx=Number($("productSelect").value||0),p=(marketData.products||[])[idx],svg=$("trend");
+ if(!p){svg.innerHTML="";return}
+ const rows=historyData.filter(x=>x.product_id===p.product_id&&typeof x.price==="number").sort((a,b)=>a.checked_at.localeCompare(b.checked_at));
+ if(!rows.length){svg.innerHTML='<text x="360" y="112" fill="#91a3bc" text-anchor="middle" font-size="14">暂无已核验价格历史</text>';$("trendNote").textContent="暂无历史价格快照。首次采集成功后开始积累。";return}
+ const vals=rows.map(x=>x.price),min=Math.min(...vals),max=Math.max(...vals),span=(max-min)||1;
+ const pts=rows.map((x,i)=>({x:48+i*(624/Math.max(1,rows.length-1)),y:185-((x.price-min)/span)*140,v:x.price}));
+ const poly=pts.map(x=>x.x+","+x.y).join(" ");
+ svg.innerHTML='<line x1="48" y1="35" x2="48" y2="185" stroke="#34475f"/><line x1="48" y1="185" x2="680" y2="185" stroke="#34475f"/><polyline points="'+poly+'" fill="none" stroke="#79d7c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+pts.map(x=>'<circle cx="'+x.x+'" cy="'+x.y+'" r="4" fill="#79d7c7"><title>'+fmtPrice(x.v,rows[0].currency)+'</title></circle>').join("")+'<text x="48" y="18" fill="#91a3bc" font-size="11">'+esc(fmtPrice(max,rows[0].currency))+'</text><text x="48" y="210" fill="#91a3bc" font-size="10">'+esc(rows[0].checked_at.slice(0,10))+'</text><text x="680" y="210" fill="#91a3bc" text-anchor="end" font-size="10">'+esc(rows[rows.length-1].checked_at.slice(0,10))+'</text>';
+ $("trendNote").textContent=rows.length+" 条有效观察 · "+rows[0].channel+" · "+rows[0].currency+"。只有同一产品/渠道/币种的数据才适合直接比较。";
+}
+loadData();
+</script></body></html>
