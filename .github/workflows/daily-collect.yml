@@ -35,6 +35,11 @@ jobs:
           else
             echo "No data changes to commit."
           fi
+      - name: Copy public data into the Pages artifact
+        run: |
+          mkdir -p site/data
+          cp data/market_data.json data/price_history.json site/data/
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload static site
