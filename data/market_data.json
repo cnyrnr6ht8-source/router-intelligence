@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T04:53:11Z",
+  "generated_at": "2026-12-29T05:39:22Z",
   "timezone": "UTC",
   "source_policy": "Public pages only; robots.txt fail-closed; no access-control bypass; no paid price API.",
   "products": [
@@ -21,7 +21,7 @@
           "status": "price_not_found",
           "note": "No reliable structured price field found",
           "latest_price": null,
-          "checked_at": "2026-12-28T04:53:11Z"
+          "checked_at": "2026-12-29T05:39:22Z"
         },
         {
           "channel": "amazon",
@@ -31,7 +31,7 @@
           "status": "disabled",
           "note": "待人工确认 Amazon UK 精确商品页/ASIN；不使用搜索结果页代替商品页。",
           "latest_price": null,
-          "checked_at": "2026-12-28T04:53:11Z"
+          "checked_at": "2026-12-29T05:39:22Z"
         }
       ],
       "latest_price_count": 0
@@ -54,7 +54,7 @@
           "status": "ok",
           "note": "robots.txt checked",
           "latest_price": 229.99,
-          "checked_at": "2026-12-28T04:53:11Z"
+          "checked_at": "2026-12-29T05:39:22Z"
         },
         {
           "channel": "amazon",
@@ -64,7 +64,7 @@
           "status": "disabled",
           "note": "待人工确认 Amazon UK 精确商品页/ASIN。",
           "latest_price": null,
-          "checked_at": "2026-12-28T04:53:11Z"
+          "checked_at": "2026-12-29T05:39:22Z"
         }
       ],
       "latest_price_count": 1
@@ -87,7 +87,7 @@
           "status": "ok",
           "note": "robots.txt checked",
           "latest_price": 249.99,
-          "checked_at": "2026-12-28T04:53:11Z"
+          "checked_at": "2026-12-29T05:39:22Z"
         },
         {
           "channel": "amazon",
@@ -97,7 +97,7 @@
           "status": "disabled",
           "note": "待人工确认 Amazon UK 精确商品页/ASIN。",
           "latest_price": null,
-          "checked_at": "2026-12-28T04:53:11Z"
+          "checked_at": "2026-12-29T05:39:22Z"
         }
       ],
       "latest_price_count": 1
@@ -120,7 +120,7 @@
           "status": "disabled",
           "note": "已核验官方页面价格 £178.99；robots.txt 未能核验，故自动采集保持关闭。",
           "latest_price": null,
-          "checked_at": "2026-12-28T04:53:11Z"
+          "checked_at": "2026-12-29T05:39:22Z"
         },
         {
           "channel": "amazon",
@@ -130,7 +130,7 @@
           "status": "disabled",
           "note": "待人工确认 Amazon UK 精确商品页/ASIN。",
           "latest_price": null,
-          "checked_at": "2026-12-28T04:53:11Z"
+          "checked_at": "2026-12-29T05:39:22Z"
         }
       ],
       "latest_price_count": 0
@@ -149,7 +149,7 @@
       "status": "price_not_found",
       "note": "No reliable structured price field found",
       "source_url": "https://www.tp-link.com/uk/home-networking/wifi-router/archer-be225/",
-      "checked_at": "2026-12-28T04:53:11Z"
+      "checked_at": "2026-12-29T05:39:22Z"
     },
     {
       "product_id": "TP-Link|Archer BE225|UK",
@@ -163,7 +163,7 @@
       "status": "disabled",
       "note": "待人工确认 Amazon UK 精确商品页/ASIN；不使用搜索结果页代替商品页。",
       "source_url": "",
-      "checked_at": "2026-12-28T04:53:11Z"
+      "checked_at": "2026-12-29T05:39:22Z"
     },
     {
       "product_id": "ASUS|RT-BE92U|UK",
@@ -177,7 +177,7 @@
       "status": "ok",
       "note": "robots.txt checked",
       "source_url": "https://www.asus.com/uk/networking-iot-servers/wifi-routers/asus-wifi-routers/asus-rt-be92u/",
-      "checked_at": "2026-12-28T04:53:11Z"
+      "checked_at": "2026-12-29T05:39:22Z"
     },
     {
       "product_id": "ASUS|RT-BE92U|UK",
@@ -191,7 +191,7 @@
       "status": "disabled",
       "note": "待人工确认 Amazon UK 精确商品页/ASIN。",
       "source_url": "",
-      "checked_at": "2026-12-28T04:53:11Z"
+      "checked_at": "2026-12-29T05:39:22Z"
     },
     {
       "product_id": "NETGEAR|RS300|UK",
@@ -205,7 +205,7 @@
       "status": "ok",
       "note": "robots.txt checked",
       "source_url": "https://www.netgear.com/uk/home/wifi/routers/rs300/",
-      "checked_at": "2026-12-28T04:53:11Z"
+      "checked_at": "2026-12-29T05:39:22Z"
     },
     {
       "product_id": "NETGEAR|RS300|UK",
@@ -219,7 +219,7 @@
       "status": "disabled",
       "note": "待人工确认 Amazon UK 精确商品页/ASIN。",
       "source_url": "",
-      "checked_at": "2026-12-28T04:53:11Z"
+      "checked_at": "2026-12-29T05:39:22Z"
     },
     {
       "product_id": "GL.iNet|GL-BE9300|UK",
@@ -233,7 +233,7 @@
       "status": "disabled",
       "note": "已核验官方页面价格 £178.99；robots.txt 未能核验，故自动采集保持关闭。",
       "source_url": "https://www.gl-inet.com/en-gb/products/gl-be9300/",
-      "checked_at": "2026-12-28T04:53:11Z"
+      "checked_at": "2026-12-29T05:39:22Z"
     },
     {
       "product_id": "GL.iNet|GL-BE9300|UK",
@@ -247,7 +247,7 @@
       "status": "disabled",
       "note": "待人工确认 Amazon UK 精确商品页/ASIN。",
       "source_url": "",
-      "checked_at": "2026-12-28T04:53:11Z"
+      "checked_at": "2026-12-29T05:39:22Z"
     }
   ]
 }
